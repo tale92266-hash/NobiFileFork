@@ -10,7 +10,7 @@
     xmlns:app="http://schemas.android.com/apk/res-auto">
 
     <!-- app:statusBarBackground is broken when scrolling. -->
-    <!-- V18: patla header. Toolbar 48dp + breadcrumb strip 34dp = kul ~82dp.
+    <!-- V19: professional patla header, sirf EK title (custom view). Toolbar 48dp + breadcrumb strip 34dp = kul ~82dp.
          Title custom view me hai taaki "NobiFile" kabhi kate nahi (ellipsis nahi),
          logo alag saaf gap ke saath, subtitle hata kar count breadcrumb strip
          ke right me chhota rakha hai. -->
@@ -18,9 +18,9 @@
         android:id="@+id/appBarLayout"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginStart="10dp"
+        android:layout_marginStart="12dp"
         android:layout_marginTop="8dp"
-        android:layout_marginEnd="10dp"
+        android:layout_marginEnd="12dp"
         android:background="@drawable/nobi_header_glass"
         android:clipToOutline="true"
         android:elevation="10dp"
@@ -53,23 +53,25 @@
                     android:orientation="horizontal">
 
                     <ImageView
-                        android:layout_width="28dp"
-                        android:layout_height="28dp"
+                        android:layout_width="30dp"
+                        android:layout_height="30dp"
                         android:contentDescription="@string/app_name"
                         android:src="@drawable/nobi_header_logo" />
 
                     <TextView
+                        android:id="@+id/headerTitleText"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:layout_marginStart="8dp"
+                        android:layout_marginStart="10dp"
                         android:ellipsize="none"
                         android:maxLines="1"
                         android:text="@string/app_name"
                         android:textColor="#FFFFFF"
-                        android:textSize="17sp"
+                        android:textSize="18sp"
                         android:textStyle="bold" />
 
                     <TextView
+                        android:id="@+id/headerLocalPill"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginStart="8dp"

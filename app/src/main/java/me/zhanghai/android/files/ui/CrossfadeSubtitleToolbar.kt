@@ -38,9 +38,22 @@ class CrossfadeSubtitleToolbar : Toolbar {
         context, attrs, defStyleAttr
     )
 
+    // V19: heading custom view (logo + NobiFile + LOCAL) me hai. Toolbar ka
+    // apna title/subtitle kabhi mat dikhao. Activity.setTitle() AppCompat se
+    // toolbar tak aata hai aur Toolbar.setTitle(null) purane title TextView
+    // ko saaf nahi karta, isliye V18 me kata hua duplicate "No..." dikha.
+    // Yahan title/subtitle ignore karne se sirf EK professional heading rahegi.
+    override fun setTitle(title: CharSequence?) {
+        // Ignore: custom heading view title dikhata hai.
+    }
+
     override fun getSubtitle(): CharSequence? = nextSubtitle ?: super.getSubtitle()
 
     override fun setSubtitle(subtitle: CharSequence?) {
+        // V19: subtitle bhi custom heading ke bahar hai (file count breadcrumb
+        // strip ke right me), toolbar subtitle kabhi mat dikhao.
+        return
+        @Suppress("UNREACHABLE_CODE")
         if (getSubtitle() == subtitle) {
             return
         }

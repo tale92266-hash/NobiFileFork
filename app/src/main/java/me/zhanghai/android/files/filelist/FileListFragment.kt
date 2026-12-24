@@ -804,7 +804,11 @@ class FileListFragment : Fragment(), BreadcrumbLayout.Listener, FileListAdapter.
             }
         }
         requireActivity().title = title
-        binding.toolbar.title = null
+        // V19: heading ka EK title custom view me. Normal mode me NobiFile +
+        // LOCAL pill, pick mode me mode ka title (Open file / Create file).
+        binding.headerTitleText.text =
+            if (pickOptions == null) getString(R.string.app_name) else title
+        binding.headerLocalPill.isVisible = pickOptions == null
         updateSelectAllMenuItem()
         updateOverlayToolbar()
         updateBottomToolbar()
@@ -1694,6 +1698,8 @@ class FileListFragment : Fragment(), BreadcrumbLayout.Listener, FileListAdapter.
         val toolbar: Toolbar,
         val overlayToolbar: Toolbar,
         val breadcrumbLayout: BreadcrumbLayout,
+        val headerTitleText: TextView,
+        val headerLocalPill: TextView,
         val fileCountText: TextView,
         val contentLayout: ViewGroup,
         val progress: ProgressBar,
@@ -1723,7 +1729,8 @@ class FileListFragment : Fragment(), BreadcrumbLayout.Listener, FileListAdapter.
                     bindingRoot, includeBinding.drawerLayout, includeBinding.persistentDrawerLayout,
                     includeBinding.persistentBarLayout, appBarBinding.appBarLayout,
                     appBarBinding.toolbar, appBarBinding.overlayToolbar,
-                    appBarBinding.breadcrumbLayout, appBarBinding.fileCountText,
+                    appBarBinding.breadcrumbLayout, appBarBinding.headerTitleText,
+                    appBarBinding.headerLocalPill, appBarBinding.fileCountText,
                     contentBinding.contentLayout,
                     contentBinding.progress, contentBinding.errorText, contentBinding.emptyView,
                     contentBinding.swipeRefreshLayout, contentBinding.recyclerView,
