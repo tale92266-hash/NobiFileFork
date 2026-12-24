@@ -18,7 +18,6 @@ import androidx.core.view.isVisible
 import java8.nio.file.Path
 import com.nobifile.manager.R
 import com.nobifile.manager.databinding.BreadcrumbItemBinding
-import me.zhanghai.android.files.util.getColorByAttr
 import me.zhanghai.android.files.util.getDimensionPixelSize
 import me.zhanghai.android.files.util.getResourceIdByAttr
 import me.zhanghai.android.files.util.layoutInflater
@@ -32,8 +31,9 @@ class BreadcrumbLayout : HorizontalScrollView {
         ColorStateList(
             arrayOf(intArrayOf(android.R.attr.state_activated), intArrayOf()),
             intArrayOf(
-                context.getColorByAttr(android.R.attr.textColorPrimary),
-                context.getColorByAttr(android.R.attr.textColorSecondary)
+                // V18: dono pills ka text saaf white, dim grey nahi
+                0xFFFFFFFF.toInt(),
+                0xFFD6F4FF.toInt()
             )
         )
     private val popupContext = context.withTheme(

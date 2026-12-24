@@ -38,7 +38,6 @@ import me.zhanghai.android.files.provider.linux.isLinuxPath
 import me.zhanghai.android.files.settings.Settings
 import me.zhanghai.android.files.ui.AnimatedListAdapter
 import me.zhanghai.android.files.ui.CheckableForegroundLinearLayout
-import me.zhanghai.android.files.ui.CheckableItemBackground
 import me.zhanghai.android.files.util.isMaterial3Theme
 import me.zhanghai.android.files.util.layoutInflater
 import me.zhanghai.android.files.util.valueCompat
@@ -190,11 +189,10 @@ class FileListAdapter(
                     foregroundCompat =
                         context.getDrawableCompat(R.drawable.file_item_grid_foreground_material3)
                 }
-                background = if (viewType == FileViewType.GRID && isMaterial3Theme) {
-                    CheckableItemBackground.create(4f, 12f, context)
-                } else {
-                    CheckableItemBackground.create(0f, 0f, context)
-                }
+                // V18: glass card background. Pehle yahan CheckableItemBackground
+                // XML ke nobi_glass_card ko override kar deta tha, isliye rows
+                // par glass card dikhta hi nahi tha.
+                background = context.getDrawableCompat(R.drawable.nobi_glass_card)
             }
             thumbnailOutlineView?.apply {
                 val context = context
