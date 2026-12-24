@@ -15,10 +15,13 @@ jobs:
         java-version: '21'
     - name: Restore NobiFile signing key (if secrets are set)
       run: |
-        if [ -n "$NOBIFILE_KEYSTORE_BASE64" ]; then
-          echo "$NOBIFILE_KEYSTORE_BASE64" | base64 -d > nobifile.keystore
-          echo "NOBIFILE_KEYSTORE_FILE=$PWD/nobifile.keystore" >> $GITHUB_ENV
+        if [ -z "$NOBIFILE_KEYSTORE_BASE64" ]; then
+          echo "ERROR: NOBIFILE_KEYSTORE_BASE64 secret missing/empty"
+          exit 1
         fi
+        echo "$NOBIFILE_KEYSTORE_BASE64" | base64 -d > nobifile.keystore
+        echo "keystore bytes: $(stat -c%s nobifile.keystore)"
+        echo "NOBIFILE_KEYSTORE_FILE=$PWD/nobifile.keystore" >> $GITHUB_ENV
       env:
         NOBIFILE_KEYSTORE_BASE64: ${{ secrets.NOBIFILE_KEYSTORE_BASE64 }}
     - name: Grant execute permission for gradlew

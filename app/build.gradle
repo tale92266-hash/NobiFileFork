@@ -86,6 +86,11 @@ android {
         warning 'InvalidPackage', 'MissingTranslation'
     }
     buildTypes {
+        debug {
+            if (System.getenv('NOBIFILE_KEYSTORE_FILE') != null) {
+                signingConfig signingConfigs.debug
+            }
+        }
         release {
             minifyEnabled true
             shrinkResources true
