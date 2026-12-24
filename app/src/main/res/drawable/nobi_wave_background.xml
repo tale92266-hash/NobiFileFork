@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- NobiTerminal glass: theme solid base + transparent wave overlay -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item><shape android:shape="rectangle"><solid android:color="#E8F4F7" /></shape></item>
+    <item android:gravity="bottom" android:height="340dp">
+        <vector android:width="360dp" android:height="340dp" android:viewportWidth="360" android:viewportHeight="340">
+            <path android:fillColor="#2E22D3EE" android:pathData="M0,180 C90,120 140,240 220,190 C290,145 330,210 360,180 L360,340 L0,340 Z" />
+            <path android:fillColor="#1F38BDF8" android:pathData="M0,230 C80,180 150,285 230,240 C300,200 335,255 360,235 L360,340 L0,340 Z" />
+            <path android:fillColor="#142DD4BF" android:pathData="M0,280 C90,240 160,320 240,285 C305,255 340,300 360,285 L360,340 L0,340 Z" />
+        </vector>
+    </item>
+</layer-list>

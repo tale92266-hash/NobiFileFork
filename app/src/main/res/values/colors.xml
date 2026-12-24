@@ -19,12 +19,12 @@
     <!-- Make lint happy, although actually we never use this in a non-night configuration. -->
     <color name="color_primary_dark_black">@android:color/transparent</color>
 
-    <color name="color_primary_light">#3B82F6</color>
-    <color name="color_primary_dark">#8B7CF6</color>
+    <color name="color_primary_light">#0891B2</color>
+    <color name="color_primary_dark">#22D3EE</color>
     <color name="color_primary">@color/color_primary_light</color>
 
-    <color name="color_surface_light">@android:color/white</color>
-    <color name="color_surface_dark">@color/google_grey_900</color>
+    <color name="color_surface_light">#E6FFFFFF</color>
+    <color name="color_surface_dark">#E60E2233</color>
     <color name="color_surface">@color/color_surface_light</color>
 
     <color name="activity_icon_tint">@color/secondary_text_default_material_light</color>
@@ -45,7 +45,7 @@
     <color name="file_icon_yellow">#F4B400</color>
     <color name="launcher_icon_background">#0B1220</color>
     <!-- NobiFile identity palette (light) -->
-    <color name="nobi_primary">#2563EB</color>
+    <color name="nobi_primary">#0891B2</color>
     <color name="nobi_on_primary">#FFFFFF</color>
     <color name="nobi_primary_container">#DBEAFE</color>
     <color name="nobi_on_primary_container">#1E3A8A</color>
