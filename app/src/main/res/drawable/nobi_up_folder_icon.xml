@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- V24: up/back folder arrow -->
+<!-- V25: parent/back folder icon - folder shape ke andar up arrow kata hua -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="20dp"
     android:height="20dp"
@@ -8,5 +8,6 @@
     android:tint="#FFFFFF">
     <path
         android:fillColor="@android:color/white"
-        android:pathData="M4,11l1.41,1.41L11,6.83V20h2V6.83l5.58,5.59L20,11l-8,-8z" />
+        android:fillType="evenOdd"
+        android:pathData="M10,4L4,4C2.9,4 2,4.9 2,6L2,18C2,19.1 2.9,20 4,20L20,20C21.1,20 22,19.1 22,18L22,8C22,6.9 21.1,6 20,6L12,6L10,4ZM12,9.5L15.2,12.7L13.2,12.7L13.2,16.5L10.8,16.5L10.8,12.7L8.8,12.7Z" />
 </vector>
