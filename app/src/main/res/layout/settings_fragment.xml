@@ -15,7 +15,12 @@
     <me.zhanghai.android.files.ui.CoordinatorAppBarLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:background="?colorAppBarSurface"
+        android:layout_marginStart="12dp"
+        android:layout_marginTop="10dp"
+        android:layout_marginEnd="12dp"
+        android:background="@drawable/nobi_header_glass"
+        android:clipToOutline="true"
+        android:elevation="10dp"
         android:theme="?actionBarTheme"
         app:liftOnScroll="true"
         app:liftOnScrollTargetViewId="@id/recycler_view">

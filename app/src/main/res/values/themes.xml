@@ -7,9 +7,10 @@
 
 <resources>
 
-    <style name="Platform.V23.Theme.MaterialFiles" parent="Theme.MaterialComponents.DayNight.NoActionBar">
+    <style name="Platform.V23.Theme.MaterialFiles" parent="Theme.MaterialComponents.NoActionBar">
         <item name="colorPrimaryDark">@color/system_window_scrim</item>
-        <item name="android:windowLightStatusBar">?isLightTheme</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowLightNavigationBar">false</item>
     </style>
     <style name="Platform.Theme.MaterialFiles" parent="Platform.V23.Theme.MaterialFiles" />
     <style name="Base.Theme.MaterialFiles" parent="Platform.Theme.MaterialFiles">

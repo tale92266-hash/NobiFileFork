@@ -1,11 +1,19 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- NobiTerminal glass: deep navy base + prominent transparent wave overlay -->
 <layer-list xmlns:android="http://schemas.android.com/apk/res/android">
     <item><shape android:shape="rectangle"><solid android:color="#06121F" /></shape></item>
-    <item android:gravity="bottom" android:height="340dp">
-        <vector android:width="360dp" android:height="340dp" android:viewportWidth="360" android:viewportHeight="340">
-            <path android:fillColor="#3322D3EE" android:pathData="M0,180 C90,120 140,240 220,190 C290,145 330,210 360,180 L360,340 L0,340 Z" />
-            <path android:fillColor="#2438BDF8" android:pathData="M0,230 C80,180 150,285 230,240 C300,200 335,255 360,235 L360,340 L0,340 Z" />
-            <path android:fillColor="#1A2DD4BF" android:pathData="M0,280 C90,240 160,320 240,285 C305,255 340,300 360,285 L360,340 L0,340 Z" />
+    <item android:gravity="top" android:height="260dp">
+        <vector android:width="360dp" android:height="260dp" android:viewportWidth="360" android:viewportHeight="260">
+            <path android:fillColor="#2E0EA5C7" android:pathData="M0,0 L360,0 L360,60 C280,120 200,40 120,90 C60,125 25,100 0,80 Z" />
+            <path android:fillColor="#1F22D3EE" android:pathData="M0,0 L360,0 L360,110 C270,175 180,85 100,140 C55,170 20,150 0,130 Z" />
+        </vector>
+    </item>
+    <item android:gravity="bottom" android:height="420dp">
+        <vector android:width="360dp" android:height="420dp" android:viewportWidth="360" android:viewportHeight="420">
+            <path android:fillColor="#4D0891B2" android:pathData="M0,190 C90,110 150,270 230,205 C300,155 335,225 360,190 L360,420 L0,420 Z" />
+            <path android:fillColor="#3822D3EE" android:pathData="M0,255 C85,190 155,330 235,275 C305,230 338,285 360,260 L360,420 L0,420 Z" />
+            <path android:fillColor="#262DD4BF" android:pathData="M0,320 C95,270 165,385 245,335 C308,298 340,340 360,325 L360,420 L0,420 Z" />
+            <path android:fillColor="#1A38BDF8" android:pathData="M0,370 C100,330 175,420 255,385 C312,360 342,390 360,378 L360,420 L0,420 Z" />
         </vector>
     </item>
 </layer-list>
