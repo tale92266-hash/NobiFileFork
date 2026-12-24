@@ -26,6 +26,7 @@ import android.view.MenuItem
 import android.view.View
 import android.view.ViewGroup
 import android.widget.EditText
+import android.widget.ImageButton
 import android.widget.ProgressBar
 import android.widget.TextView
 import androidx.activity.OnBackPressedCallback
@@ -243,6 +244,13 @@ class FileListFragment : Fragment(), BreadcrumbLayout.Listener, FileListAdapter.
         }
         binding.appBarLayout.syncBackgroundColorTo(binding.overlayToolbar)
         binding.breadcrumbLayout.setListener(this)
+        // V24: up/back button ek folder upar le jata hai; root par disabled rehta hai
+        // (enabled state breadcrumb observer me selectedIndex se set hota hai).
+        binding.upFolderButton.setOnClickListener {
+            if (viewModel.canNavigateUpBreadcrumb) {
+                viewModel.navigateUp()
+            }
+        }
         if (!(activity.hasSw600Dp && activity.isOrientationLandscape)) {
             binding.swipeRefreshLayout.setProgressViewEndTarget(
                 true, binding.swipeRefreshLayout.progressViewEndOffset
@@ -355,6 +363,9 @@ class FileListFragment : Fragment(), BreadcrumbLayout.Listener, FileListAdapter.
         }
         viewModel.breadcrumbLiveData.observe(viewLifecycleOwner) {
             binding.breadcrumbLayout.setData(it)
+            // V24: root (selectedIndex 0) par up button disabled/dim, ek folder
+            // andar jaate hi enable. Shortcut ke saved root par bhi yahi rule.
+            binding.upFolderButton.isEnabled = it.selectedIndex > 0
         }
         viewModel.viewTypeLiveData.observe(viewLifecycleOwner) { onViewTypeChanged(it) }
         // Live data only calls observeForever() on its sources when it is active, so we have to
@@ -1698,6 +1709,7 @@ class FileListFragment : Fragment(), BreadcrumbLayout.Listener, FileListAdapter.
         val toolbar: Toolbar,
         val overlayToolbar: Toolbar,
         val breadcrumbLayout: BreadcrumbLayout,
+        val upFolderButton: ImageButton,
         val headerTitleText: TextView,
         val headerLocalPill: TextView,
         val fileCountText: TextView,
@@ -1729,7 +1741,8 @@ class FileListFragment : Fragment(), BreadcrumbLayout.Listener, FileListAdapter.
                     bindingRoot, includeBinding.drawerLayout, includeBinding.persistentDrawerLayout,
                     includeBinding.persistentBarLayout, appBarBinding.appBarLayout,
                     appBarBinding.toolbar, appBarBinding.overlayToolbar,
-                    appBarBinding.breadcrumbLayout, appBarBinding.headerTitleText,
+                    appBarBinding.breadcrumbLayout, appBarBinding.upFolderButton,
+                    appBarBinding.headerTitleText,
                     appBarBinding.headerLocalPill, appBarBinding.fileCountText,
                     contentBinding.contentLayout,
                     contentBinding.progress, contentBinding.errorText, contentBinding.emptyView,

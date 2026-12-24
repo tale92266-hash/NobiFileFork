@@ -107,6 +107,19 @@
             android:paddingEnd="14dp"
             android:paddingBottom="6dp">
 
+            <!-- V24: up/back folder button; root par disabled dim, andar jaate hi enable -->
+            <ImageButton
+                android:id="@+id/upFolderButton"
+                android:layout_width="32dp"
+                android:layout_height="32dp"
+                android:layout_marginEnd="2dp"
+                android:background="@drawable/nobi_up_button_bg"
+                android:contentDescription="@string/file_list_action_navigate_up"
+                android:enabled="false"
+                android:padding="6dp"
+                android:src="@drawable/nobi_up_folder_icon"
+                app:tint="@color/nobi_up_button_tint" />
+
             <me.zhanghai.android.files.filelist.BreadcrumbLayout
                 android:id="@+id/breadcrumbLayout"
                 android:layout_width="0dp"

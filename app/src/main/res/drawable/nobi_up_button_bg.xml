@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- V24: up/back button glass pill; root par disabled dim -->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:state_enabled="false">
+        <shape android:shape="rectangle">
+            <solid android:color="#0D7DD3FC" />
+            <corners android:radius="999dp" />
+            <stroke android:width="1dp" android:color="#267DD3FC" />
+        </shape>
+    </item>
+    <item android:state_pressed="true">
+        <shape android:shape="rectangle">
+            <solid android:color="#4D22D3EE" />
+            <corners android:radius="999dp" />
+            <stroke android:width="1dp" android:color="#CC22D3EE" />
+        </shape>
+    </item>
+    <item>
+        <shape android:shape="rectangle">
+            <solid android:color="#2622D3EE" />
+            <corners android:radius="999dp" />
+            <stroke android:width="1dp" android:color="#9922D3EE" />
+        </shape>
+    </item>
+</selector>
