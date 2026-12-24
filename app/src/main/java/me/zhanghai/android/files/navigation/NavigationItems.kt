@@ -7,6 +7,7 @@ package me.zhanghai.android.files.navigation
 
 import android.content.Context
 import android.content.Intent
+import android.net.Uri
 import android.os.Build
 import android.os.Environment
 import android.os.storage.StorageVolume
@@ -17,7 +18,9 @@ import java8.nio.file.Path
 import java8.nio.file.Paths
 import com.nobifile.manager.R
 import me.zhanghai.android.files.about.AboutActivity
+import me.zhanghai.android.files.app.contentResolver
 import me.zhanghai.android.files.file.asDocumentTreeUri
+import me.zhanghai.android.files.file.asDocumentTreeUriOrNull
 import me.zhanghai.android.files.provider.document.createDocumentTreeRootPath
 import me.zhanghai.android.files.compat.getDescriptionCompat
 import me.zhanghai.android.files.compat.isPrimaryCompat
@@ -50,6 +53,7 @@ val navigationItems: List<NavigationItem?>
                 addAll(storageVolumeItems)
             }
             addAll(nobiTreeItems)
+            add(ExternalStorageShortcutItem())
             add(AddStorageItem())
             val standardDirectoryItems = standardDirectoryItems
             if (standardDirectoryItems.isNotEmpty()) {
@@ -226,6 +230,55 @@ private class NobiTreeItem(private val target: NobiTreeTarget) : NavigationItem(
         }
         listener.closeNavigationDrawer()
     }
+}
+
+private class ExternalStorageShortcutItem : NavigationItem() {
+    override val id: Long = R.string.navigation_external_storage.toLong()
+
+    @DrawableRes
+    override val iconRes: Int = R.drawable.nobi_nav_sd_card
+
+    override val useIconTint: Boolean = false
+
+    override fun getTitle(context: Context): String =
+        context.getString(R.string.navigation_external_storage)
+
+    override fun getSubtitle(context: Context): String {
+        val name = Settings.EXTERNAL_STORAGE_SHORTCUT_NAME.valueCompat
+        return name.ifEmpty {
+            context.getString(R.string.navigation_external_storage_choose)
+        }
+    }
+
+    override fun isChecked(listener: Listener): Boolean {
+        val treeUri = savedTreeUri() ?: return false
+        return listener.currentPath == treeUri.value.createDocumentTreeRootPath()
+    }
+
+    override fun onClick(listener: Listener) {
+        val treeUri = savedTreeUri()
+        val hasGrant = treeUri != null && contentResolver.persistedUriPermissions.any {
+            it.isReadPermission && it.uri == treeUri.value
+        }
+        if (treeUri != null && hasGrant) {
+            listener.navigateTo(treeUri.value.createDocumentTreeRootPath())
+            listener.closeNavigationDrawer()
+        } else {
+            // First tap (or permission was revoked): pick a folder and grant
+            // access once; the choice is saved for every later tap.
+            listener.openExternalStorageShortcut()
+        }
+    }
+
+    override fun onLongClick(listener: Listener): Boolean {
+        listener.editExternalStorageShortcut()
+        return true
+    }
+
+    private fun savedTreeUri() =
+        Settings.EXTERNAL_STORAGE_SHORTCUT_URI.valueCompat
+            .takeIf { it.isNotEmpty() }
+            ?.let { Uri.parse(it).asDocumentTreeUriOrNull() }
 }
 
 private class AddStorageItem : NavigationItem() {

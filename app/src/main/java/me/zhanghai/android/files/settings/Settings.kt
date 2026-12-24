@@ -32,6 +32,16 @@ object Settings {
             listOf(FileSystemRoot(null, true), PrimaryStorageVolume(null, true))
         )
 
+    val EXTERNAL_STORAGE_SHORTCUT_URI: SettingLiveData<String> =
+        StringSettingLiveData(
+            R.string.pref_key_external_storage_shortcut_uri, R.string.pref_default_value_empty
+        )
+
+    val EXTERNAL_STORAGE_SHORTCUT_NAME: SettingLiveData<String> =
+        StringSettingLiveData(
+            R.string.pref_key_external_storage_shortcut_name, R.string.pref_default_value_empty
+        )
+
     val FILE_LIST_DEFAULT_DIRECTORY: SettingLiveData<Path> =
         ParcelValueSettingLiveData(
             R.string.pref_key_file_list_default_directory,

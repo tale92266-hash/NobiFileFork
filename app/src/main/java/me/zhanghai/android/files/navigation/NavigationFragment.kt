@@ -21,7 +21,11 @@ import androidx.recyclerview.widget.LinearLayoutManager
 import java8.nio.file.Path
 import com.nobifile.manager.R
 import com.nobifile.manager.databinding.NavigationFragmentBinding
+import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import me.zhanghai.android.files.file.asDocumentTreeUriOrNull
+import me.zhanghai.android.files.file.displayName
+import me.zhanghai.android.files.settings.Settings
+import me.zhanghai.android.files.util.valueCompat
 import me.zhanghai.android.files.file.takePersistablePermission
 import me.zhanghai.android.files.provider.document.createDocumentTreeRootPath
 import me.zhanghai.android.files.util.showToast
@@ -38,6 +42,10 @@ class NavigationFragment : Fragment(), NavigationItem.Listener {
 
     private val openNobiTreeLauncher = registerForActivityResult(
         ActivityResultContracts.OpenDocumentTree(), this::onOpenNobiTreeResult
+    )
+
+    private val openExternalStorageLauncher = registerForActivityResult(
+        ActivityResultContracts.OpenDocumentTree(), this::onOpenExternalStorageResult
     )
 
     override fun onCreateView(
@@ -135,6 +143,54 @@ class NavigationFragment : Fragment(), NavigationItem.Listener {
         }
         listener.navigateTo(treeUri.value.createDocumentTreeRootPath())
         listener.closeNavigationDrawer()
+    }
+
+    override fun openExternalStorageShortcut() {
+        val savedUri = Settings.EXTERNAL_STORAGE_SHORTCUT_URI.valueCompat
+            .takeIf { it.isNotEmpty() }
+            ?.let { Uri.parse(it) }
+        openExternalStorageLauncher.launch(savedUri)
+    }
+
+    private fun onOpenExternalStorageResult(returnedUri: Uri?) {
+        val treeUri = returnedUri?.asDocumentTreeUriOrNull() ?: return
+        val persisted = treeUri.takePersistablePermission()
+        if (!persisted) {
+            showToast(R.string.nobi_tree_permission_not_saved)
+        }
+        Settings.EXTERNAL_STORAGE_SHORTCUT_URI.putValue(treeUri.value.toString())
+        Settings.EXTERNAL_STORAGE_SHORTCUT_NAME.putValue(
+            treeUri.displayName ?: treeUri.value.lastPathSegment ?: ""
+        )
+        showToast(R.string.external_storage_saved)
+        listener.navigateTo(treeUri.value.createDocumentTreeRootPath())
+        listener.closeNavigationDrawer()
+    }
+
+    override fun editExternalStorageShortcut() {
+        val hasShortcut =
+            Settings.EXTERNAL_STORAGE_SHORTCUT_URI.valueCompat.isNotEmpty()
+        val items = if (hasShortcut) {
+            arrayOf(
+                getString(R.string.external_storage_change_folder),
+                getString(R.string.external_storage_remove_shortcut)
+            )
+        } else {
+            arrayOf(getString(R.string.external_storage_change_folder))
+        }
+        MaterialAlertDialogBuilder(requireContext())
+            .setTitle(R.string.navigation_external_storage)
+            .setItems(items) { _, which ->
+                when {
+                    which == 0 -> openExternalStorageShortcut()
+                    which == 1 -> {
+                        Settings.EXTERNAL_STORAGE_SHORTCUT_URI.putValue("")
+                        Settings.EXTERNAL_STORAGE_SHORTCUT_NAME.putValue("")
+                        showToast(R.string.external_storage_removed)
+                    }
+                }
+            }
+            .show()
     }
 
     override fun closeNavigationDrawer() {

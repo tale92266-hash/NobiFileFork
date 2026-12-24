@@ -17,6 +17,8 @@ object NavigationItemListLiveData : MediatorLiveData<List<NavigationItem?>>() {
         addSource(StorageVolumeListLiveData) { loadValue() }
         addSource(StandardDirectoriesLiveData) { loadValue() }
         addSource(Settings.BOOKMARK_DIRECTORIES) { loadValue() }
+        addSource(Settings.EXTERNAL_STORAGE_SHORTCUT_URI) { loadValue() }
+        addSource(Settings.EXTERNAL_STORAGE_SHORTCUT_NAME) { loadValue() }
     }
 
     private fun loadValue() {

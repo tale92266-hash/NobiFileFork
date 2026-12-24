@@ -825,4 +825,10 @@
     <!-- NobiFile sidebar app entries -->
     <string name="navigation_nobi_code">Nobi Code</string>
     <string name="navigation_nobi_terminal">Nobi Terminal</string>
+    <string name="navigation_external_storage">External Storage</string>
+    <string name="navigation_external_storage_choose">Tap to choose a folder</string>
+    <string name="external_storage_change_folder">Change folder</string>
+    <string name="external_storage_remove_shortcut">Remove shortcut</string>
+    <string name="external_storage_saved">External Storage shortcut saved</string>
+    <string name="external_storage_removed">External Storage shortcut removed</string>
 </resources>
