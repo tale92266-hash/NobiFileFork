@@ -17,6 +17,7 @@
 
     <FrameLayout
         android:id="@+id/iconLayout"
+        android:background="@drawable/nobi_chip"
         android:layout_width="@dimen/touch_target_size"
         android:layout_height="@dimen/touch_target_size"
         android:layout_marginStart="@dimen/screen_edge_margin_minus_4dp"
@@ -82,7 +83,9 @@
             android:duplicateParentState="true"
             android:marqueeRepeatLimit="marquee_forever"
             android:singleLine="true"
-            android:textAppearance="?textAppearanceListItem" />
+            android:textAppearance="?textAppearanceListItem"
+            android:textColor="#FFFFFF"
+            android:textStyle="bold" />
 
         <me.zhanghai.android.files.ui.AutoGoneTextView
             android:id="@+id/descriptionText"
@@ -92,7 +95,7 @@
             android:ellipsize="end"
             android:maxLines="1"
             android:textAppearance="?textAppearanceListItemSecondary"
-            android:textColor="?android:textColorSecondary" />
+            android:textColor="#A8BCD4" />
     </LinearLayout>
 
     <!--
