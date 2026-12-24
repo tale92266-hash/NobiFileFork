@@ -831,4 +831,7 @@
     <string name="external_storage_remove_shortcut">Remove shortcut</string>
     <string name="external_storage_saved">External Storage shortcut saved</string>
     <string name="external_storage_removed">External Storage shortcut removed</string>
+    <string name="nobi_shortcut_saved">Shortcut saved. Next tap opens this folder directly.</string>
+    <string name="nobi_shortcut_removed">Saved folder permission removed</string>
+    <string name="nobi_shortcut_remove_permission">Remove saved permission</string>
 </resources>

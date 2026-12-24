@@ -42,6 +42,26 @@ object Settings {
             R.string.pref_key_external_storage_shortcut_name, R.string.pref_default_value_empty
         )
 
+    val NOBI_CODE_SHORTCUT_URI: SettingLiveData<String> =
+        StringSettingLiveData(
+            R.string.pref_key_nobi_code_shortcut_uri, R.string.pref_default_value_empty
+        )
+
+    val NOBI_CODE_SHORTCUT_NAME: SettingLiveData<String> =
+        StringSettingLiveData(
+            R.string.pref_key_nobi_code_shortcut_name, R.string.pref_default_value_empty
+        )
+
+    val NOBI_TERMINAL_SHORTCUT_URI: SettingLiveData<String> =
+        StringSettingLiveData(
+            R.string.pref_key_nobi_terminal_shortcut_uri, R.string.pref_default_value_empty
+        )
+
+    val NOBI_TERMINAL_SHORTCUT_NAME: SettingLiveData<String> =
+        StringSettingLiveData(
+            R.string.pref_key_nobi_terminal_shortcut_name, R.string.pref_default_value_empty
+        )
+
     val FILE_LIST_DEFAULT_DIRECTORY: SettingLiveData<Path> =
         ParcelValueSettingLiveData(
             R.string.pref_key_file_list_default_directory,

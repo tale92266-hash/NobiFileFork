@@ -39,6 +39,7 @@ abstract class NavigationItem {
         fun navigateToRoot(path: Path)
         fun launchIntent(intent: Intent)
         fun openNobiTree(target: NobiTreeTarget)
+        fun editNobiTree(target: NobiTreeTarget)
         fun openExternalStorageShortcut()
         fun editExternalStorageShortcut()
         fun closeNavigationDrawer()

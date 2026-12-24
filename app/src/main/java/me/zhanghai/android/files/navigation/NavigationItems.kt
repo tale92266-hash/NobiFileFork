@@ -215,20 +215,49 @@ private class NobiTreeItem(private val target: NobiTreeTarget) : NavigationItem(
 
     override fun getTitle(context: Context): String = context.getString(target.titleRes)
 
+    override fun getSubtitle(context: Context): String {
+        val name = target.savedNameSetting.valueCompat
+        return name.ifEmpty {
+            context.getString(R.string.navigation_external_storage_choose)
+        }
+    }
+
+    override fun isChecked(listener: Listener): Boolean {
+        val treeUri = target.savedTreeUri() ?: return false
+        return listener.currentPath == treeUri.value.createDocumentTreeRootPath()
+    }
+
     override fun onClick(listener: Listener) {
+        // Saved folder + saved permission: open it directly, exactly like
+        // the External Storage shortcut. The saved URI is the one the
+        // picker returned, so the grant always matches it.
+        val saved = target.savedTreeUri()
+        if (saved != null && target.hasSavedGrant(saved)) {
+            listener.navigateTo(saved.value.createDocumentTreeRootPath())
+            listener.closeNavigationDrawer()
+            return
+        }
+        // A covering grant from before (e.g. granted through Add storage):
+        // open the granted URI itself, not a reconstructed one.
         val grant = target.findCoveringGrant()
         NobiTreeGrantDebug.log(
             "TAP target=${target.name} grants=[${NobiTreeGrantDebug.describeGrants()}] " +
                 "coveringGrant=$grant"
         )
         if (grant != null) {
-            listener.navigateTo(
-                target.treeUri.asDocumentTreeUri().value.createDocumentTreeRootPath()
-            )
+            target.savedUriSetting.putValue(grant.toString())
+            listener.navigateTo(grant.createDocumentTreeRootPath())
+            listener.closeNavigationDrawer()
         } else {
+            // First tap (or permission revoked): ask once, like adding
+            // external storage; the choice is saved for every later tap.
             listener.openNobiTree(target)
         }
-        listener.closeNavigationDrawer()
+    }
+
+    override fun onLongClick(listener: Listener): Boolean {
+        listener.editNobiTree(target)
+        return true
     }
 }
 

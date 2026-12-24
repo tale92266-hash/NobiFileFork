@@ -19,7 +19,11 @@ import androidx.annotation.DrawableRes
 import androidx.annotation.StringRes
 import com.nobifile.manager.R
 import me.zhanghai.android.files.app.contentResolver
+import me.zhanghai.android.files.file.DocumentTreeUri
 import me.zhanghai.android.files.file.asDocumentTreeUriOrNull
+import me.zhanghai.android.files.settings.SettingLiveData
+import me.zhanghai.android.files.settings.Settings
+import me.zhanghai.android.files.util.valueCompat
 
 enum class NobiTreeTarget(
     @DrawableRes val iconRes: Int,
@@ -72,3 +76,30 @@ enum class NobiTreeTarget(
         return null
     }
 }
+
+/**
+ * Per-shortcut saved folder, exactly like the External Storage shortcut:
+ * the tree URI the system picker returned is saved with its persistable
+ * grant, so every later tap opens that same folder directly instead of
+ * re-asking. Nobi Code and Nobi Terminal each keep their own.
+ */
+val NobiTreeTarget.savedUriSetting: SettingLiveData<String>
+    get() = when (this) {
+        NobiTreeTarget.NOBI_CODE -> Settings.NOBI_CODE_SHORTCUT_URI
+        NobiTreeTarget.NOBI_TERMINAL -> Settings.NOBI_TERMINAL_SHORTCUT_URI
+    }
+
+val NobiTreeTarget.savedNameSetting: SettingLiveData<String>
+    get() = when (this) {
+        NobiTreeTarget.NOBI_CODE -> Settings.NOBI_CODE_SHORTCUT_NAME
+        NobiTreeTarget.NOBI_TERMINAL -> Settings.NOBI_TERMINAL_SHORTCUT_NAME
+    }
+
+fun NobiTreeTarget.savedTreeUri(): DocumentTreeUri? =
+    savedUriSetting.valueCompat.takeIf { it.isNotEmpty() }
+        ?.let { Uri.parse(it).asDocumentTreeUriOrNull() }
+
+fun NobiTreeTarget.hasSavedGrant(treeUri: DocumentTreeUri): Boolean =
+    contentResolver.persistedUriPermissions.any {
+        it.isReadPermission && it.uri == treeUri.value
+    }

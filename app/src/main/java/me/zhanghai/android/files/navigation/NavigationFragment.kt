@@ -114,7 +114,7 @@ class NavigationFragment : Fragment(), NavigationItem.Listener {
         // stock OpenDocumentTree contract with the target as the initial
         // URI. A hand-built ACTION_OPEN_DOCUMENT_TREE request did not
         // leave a persisted grant on this device, so every tap re-asked.
-        openNobiTreeLauncher.launch(target.initialDocumentUri)
+        openNobiTreeLauncher.launch(target.savedTreeUri()?.value ?: target.initialDocumentUri)
     }
 
     private fun onOpenNobiTreeResult(returnedUri: Uri?) {
@@ -140,9 +140,55 @@ class NavigationFragment : Fragment(), NavigationItem.Listener {
         )
         if (!persisted) {
             showToast(R.string.nobi_tree_permission_not_saved)
+        } else {
+            // Save this shortcut's own folder + permission, like the
+            // External Storage shortcut, so later taps open it directly.
+            target.savedUriSetting.putValue(treeUri.value.toString())
+            target.savedNameSetting.putValue(
+                treeUri.displayName ?: treeUri.value.lastPathSegment ?: ""
+            )
+            showToast(R.string.nobi_shortcut_saved)
         }
         listener.navigateTo(treeUri.value.createDocumentTreeRootPath())
         listener.closeNavigationDrawer()
+    }
+
+    override fun editNobiTree(target: NobiTreeTarget) {
+        val hasSaved = target.savedTreeUri() != null
+        val items = if (hasSaved) {
+            arrayOf(
+                getString(R.string.external_storage_change_folder),
+                getString(R.string.nobi_shortcut_remove_permission)
+            )
+        } else {
+            arrayOf(getString(R.string.external_storage_change_folder))
+        }
+        MaterialAlertDialogBuilder(requireContext())
+            .setTitle(target.titleRes)
+            .setItems(items) { _, which ->
+                when {
+                    which == 0 -> openNobiTree(target)
+                    which == 1 -> {
+                        target.savedTreeUri()?.let { saved ->
+                            try {
+                                requireContext().contentResolver
+                                    .releasePersistableUriPermission(
+                                        saved.value,
+                                        Intent.FLAG_GRANT_READ_URI_PERMISSION or
+                                            Intent.FLAG_GRANT_WRITE_URI_PERMISSION
+                                    )
+                            } catch (e: SecurityException) {
+                                // Grant already gone; clearing the shortcut
+                                // below is still the right result.
+                            }
+                        }
+                        target.savedUriSetting.putValue("")
+                        target.savedNameSetting.putValue("")
+                        showToast(R.string.nobi_shortcut_removed)
+                    }
+                }
+            }
+            .show()
     }
 
     override fun openExternalStorageShortcut() {
