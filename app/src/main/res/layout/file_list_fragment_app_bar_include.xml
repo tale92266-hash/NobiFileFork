@@ -10,20 +10,17 @@
     xmlns:app="http://schemas.android.com/apk/res-auto">
 
     <!-- app:statusBarBackground is broken when scrolling. -->
-    <!-- V19: professional patla header, sirf EK title (custom view). Toolbar 48dp + breadcrumb strip 34dp = kul ~82dp.
-         Title custom view me hai taaki "NobiFile" kabhi kate nahi (ellipsis nahi),
-         logo alag saaf gap ke saath, subtitle hata kar count breadcrumb strip
-         ke right me chhota rakha hai. -->
+    <!-- V21: Sam reference image jaisa heading — koi bada card/border nahi,
+         heading seedha dark background par patla. Ek row: hamburger, logo +
+         NobiFile poora + LOCAL pill, right search + menu. Neeche breadcrumb
+         pills (pehle pill me folder icon, current cyan highlighted), right
+         count, aur breadcrumb ke neeche patli cyan divider line. -->
     <me.zhanghai.android.files.ui.CoordinatorAppBarLayout
         android:id="@+id/appBarLayout"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginStart="12dp"
-        android:layout_marginTop="8dp"
-        android:layout_marginEnd="12dp"
-        android:background="@drawable/nobi_header_glass"
-        android:clipToOutline="true"
-        android:elevation="10dp"
+        android:background="@drawable/nobi_header_flat"
+        android:elevation="0dp"
         android:theme="?actionBarTheme"
         app:liftOnScroll="true"
         app:liftOnScrollTargetViewId="@id/recyclerView">
@@ -36,9 +33,9 @@
             <me.zhanghai.android.files.ui.CrossfadeSubtitleToolbar
                 android:id="@+id/toolbar"
                 android:layout_width="match_parent"
-                android:layout_height="48dp"
-                android:paddingStart="2dp"
-                android:paddingEnd="2dp"
+                android:layout_height="56dp"
+                android:paddingStart="6dp"
+                android:paddingEnd="6dp"
                 app:contentInsetStart="0dp"
                 app:contentInsetEnd="0dp"
                 app:navigationIcon="@drawable/menu_icon_control_normal_24dp"
@@ -49,12 +46,13 @@
                     android:layout_width="wrap_content"
                     android:layout_height="match_parent"
                     android:layout_gravity="start|center_vertical"
+                    android:layout_marginStart="16dp"
                     android:gravity="center_vertical"
                     android:orientation="horizontal">
 
                     <ImageView
-                        android:layout_width="30dp"
-                        android:layout_height="30dp"
+                        android:layout_width="34dp"
+                        android:layout_height="34dp"
                         android:contentDescription="@string/app_name"
                         android:src="@drawable/nobi_header_logo" />
 
@@ -67,23 +65,23 @@
                         android:maxLines="1"
                         android:text="@string/app_name"
                         android:textColor="#FFFFFF"
-                        android:textSize="18sp"
+                        android:textSize="20sp"
                         android:textStyle="bold" />
 
                     <TextView
                         android:id="@+id/headerLocalPill"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:layout_marginStart="8dp"
+                        android:layout_marginStart="9dp"
                         android:background="@drawable/nobi_pill"
                         android:maxLines="1"
-                        android:paddingStart="7dp"
-                        android:paddingTop="1dp"
-                        android:paddingEnd="7dp"
-                        android:paddingBottom="1dp"
+                        android:paddingStart="9dp"
+                        android:paddingTop="2dp"
+                        android:paddingEnd="9dp"
+                        android:paddingBottom="2dp"
                         android:text="LOCAL"
                         android:textColor="#67E8F9"
-                        android:textSize="9sp"
+                        android:textSize="10sp"
                         android:textStyle="bold" />
                 </LinearLayout>
             </me.zhanghai.android.files.ui.CrossfadeSubtitleToolbar>
@@ -91,10 +89,10 @@
             <me.zhanghai.android.files.ui.OverlayToolbar
                 android:id="@+id/overlayToolbar"
                 android:layout_width="match_parent"
-                android:layout_height="48dp"
+                android:layout_height="56dp"
                 android:paddingStart="@dimen/file_list_toolbar_padding_start"
                 android:paddingEnd="@dimen/file_list_toolbar_padding_end_with_overflow"
-                android:background="@drawable/nobi_header_glass"
+                android:background="@drawable/nobi_header_flat"
                 android:visibility="gone"
                 app:navigationIcon="@drawable/close_icon_control_normal_24dp"
                 app:popupTheme="?actionBarPopupTheme" />
@@ -102,15 +100,17 @@
 
         <LinearLayout
             android:layout_width="match_parent"
-            android:layout_height="34dp"
+            android:layout_height="40dp"
             android:gravity="center_vertical"
             android:orientation="horizontal"
-            android:paddingBottom="4dp">
+            android:paddingStart="8dp"
+            android:paddingEnd="14dp"
+            android:paddingBottom="6dp">
 
             <me.zhanghai.android.files.filelist.BreadcrumbLayout
                 android:id="@+id/breadcrumbLayout"
                 android:layout_width="0dp"
-                android:layout_height="30dp"
+                android:layout_height="32dp"
                 android:layout_weight="1"
                 android:paddingStart="6dp"
                 android:paddingEnd="2dp" />
@@ -119,11 +119,16 @@
                 android:id="@+id/fileCountText"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginEnd="10dp"
+                android:layout_marginStart="8dp"
                 android:ellipsize="none"
                 android:maxLines="1"
-                android:textColor="#A8BCD4"
+                android:textColor="#8FA9C4"
                 android:textSize="11sp" />
         </LinearLayout>
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:background="#5922D3EE" />
     </me.zhanghai.android.files.ui.CoordinatorAppBarLayout>
 </merge>

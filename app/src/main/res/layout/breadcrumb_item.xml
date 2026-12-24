@@ -5,40 +5,60 @@
   ~ All Rights Reserved.
   -->
 
+<!-- V21: Sam reference image jaisa breadcrumb — pill ke andar (pehle item me)
+     chhota folder icon + text, ">" arrow pill ke BAHAR dono pills ke beech,
+     current folder pill cyan highlighted (activated state). -->
 <me.zhanghai.android.foregroundcompat.ForegroundLinearLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="wrap_content"
     android:layout_height="match_parent"
-    android:layout_marginStart="4dp"
-    android:background="@drawable/nobi_pill"
-    android:paddingStart="9dp"
-    android:paddingTop="2dp"
-    android:paddingEnd="8dp"
-    android:paddingBottom="2dp"
+    android:layout_marginStart="2dp"
     android:foreground="@drawable/breadcrumb_item_foreground"
     android:gravity="center_vertical"
     android:orientation="horizontal">
 
-    <TextView
-        android:id="@+id/text"
+    <LinearLayout
         android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginEnd="8dp"
+        android:layout_height="match_parent"
+        android:background="@drawable/nobi_breadcrumb_pill"
         android:duplicateParentState="true"
-        android:ellipsize="end"
-        android:maxLines="1"
-        android:textAppearance="@style/TextAppearance.Design.Tab"
-        android:textColor="#FFFFFF"
-        android:textSize="12sp"
-        app:textAllCaps="false" />
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingStart="11dp"
+        android:paddingTop="3dp"
+        android:paddingEnd="11dp"
+        android:paddingBottom="3dp">
+
+        <ImageView
+            android:id="@+id/folderIcon"
+            android:layout_width="15dp"
+            android:layout_height="15dp"
+            android:layout_marginEnd="6dp"
+            android:duplicateParentState="true"
+            android:src="@drawable/ic_folder"
+            app:tint="#C7D8EA" />
+
+        <TextView
+            android:id="@+id/text"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:duplicateParentState="true"
+            android:ellipsize="end"
+            android:maxLines="1"
+            android:textAppearance="@style/TextAppearance.Design.Tab"
+            android:textColor="#D6E6F2"
+            android:textSize="12.5sp"
+            app:textAllCaps="false" />
+    </LinearLayout>
 
     <ImageView
         android:id="@+id/arrowImage"
-        android:layout_width="18dp"
-        android:layout_height="18dp"
-        android:layout_marginStart="-2dp"
+        android:layout_width="16dp"
+        android:layout_height="16dp"
+        android:layout_marginStart="3dp"
+        android:layout_marginEnd="3dp"
         android:duplicateParentState="true"
         android:src="@drawable/arrow_end_icon_white_24dp"
-        app:tint="#67E8F9" />
+        app:tint="#7E97B0" />
 </me.zhanghai.android.foregroundcompat.ForegroundLinearLayout>

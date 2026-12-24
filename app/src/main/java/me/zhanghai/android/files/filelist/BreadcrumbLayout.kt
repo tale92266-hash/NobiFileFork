@@ -31,9 +31,9 @@ class BreadcrumbLayout : HorizontalScrollView {
         ColorStateList(
             arrayOf(intArrayOf(android.R.attr.state_activated), intArrayOf()),
             intArrayOf(
-                // V18: dono pills ka text saaf white, dim grey nahi
-                0xFFFFFFFF.toInt(),
-                0xFFD6F4FF.toInt()
+                // V21: current folder pill cyan highlighted, baaki halka safed
+                0xFF67E8F9.toInt(),
+                0xFFD6E6F2.toInt()
             )
         )
     private val popupContext = context.withTheme(
@@ -166,7 +166,6 @@ class BreadcrumbLayout : HorizontalScrollView {
                 true
             }
             binding.text.setTextColor(itemColor)
-            binding.arrowImage.imageTintList = itemColor
             binding.root.tag = binding to menu
             itemsLayout.addView(binding.root, 0)
         }
@@ -179,6 +178,8 @@ class BreadcrumbLayout : HorizontalScrollView {
             val (binding, menu) = tag
             binding.text.text = data.nameProducers[index](binding.text.context)
             binding.arrowImage.isVisible = index != data.paths.size - 1
+            // V21: folder icon sirf pehle breadcrumb pill ke andar (reference image)
+            binding.folderIcon.isVisible = index == 0
             binding.root.isActivated = index == data.selectedIndex
             val path = data.paths[index]
             binding.root.setOnClickListener {

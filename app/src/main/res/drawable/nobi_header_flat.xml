@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- V21: heading seedha dark background par, koi card/border nahi (Sam reference image) -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+    <gradient android:startColor="#D9061C30" android:endColor="#B3051424" android:angle="270" />
+</shape>

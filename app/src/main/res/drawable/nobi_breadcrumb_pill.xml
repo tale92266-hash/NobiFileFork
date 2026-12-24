@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- V21 breadcrumb pill: current folder cyan highlighted, baaki muted -->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:state_activated="true">
+        <shape android:shape="rectangle">
+            <solid android:color="#3322D3EE" />
+            <corners android:radius="999dp" />
+            <stroke android:width="1dp" android:color="#CC22D3EE" />
+        </shape>
+    </item>
+    <item>
+        <shape android:shape="rectangle">
+            <solid android:color="#1F7DD3FC" />
+            <corners android:radius="999dp" />
+            <stroke android:width="1dp" android:color="#4D7DD3FC" />
+        </shape>
+    </item>
+</selector>
