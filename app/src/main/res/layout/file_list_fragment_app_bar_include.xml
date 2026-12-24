@@ -25,55 +25,6 @@
         app:liftOnScrollTargetViewId="@id/recyclerView">
 
 
-        <!-- NobiTerminal-style brand row: logo chip + title + LOCAL pill -->
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="52dp"
-            android:gravity="center_vertical"
-            android:orientation="horizontal"
-            android:paddingStart="14dp"
-            android:paddingEnd="14dp">
-
-            <FrameLayout
-                android:layout_width="38dp"
-                android:layout_height="38dp"
-                android:background="@drawable/nobi_chip">
-
-                <ImageView
-                    android:layout_width="28dp"
-                    android:layout_height="28dp"
-                    android:layout_gravity="center"
-                    android:contentDescription="@string/app_name"
-                    android:src="@drawable/nobi_header_logo" />
-            </FrameLayout>
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="12dp"
-                android:autoSizeMaxTextSize="19sp"
-                android:autoSizeMinTextSize="13sp"
-                android:autoSizeTextType="uniform"
-                android:maxLines="1"
-                android:text="@string/app_name"
-                android:textColor="#FFFFFF"
-                android:textSize="19sp"
-                android:textStyle="bold" />
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="10dp"
-                android:background="@drawable/nobi_pill"
-                android:paddingStart="9dp"
-                android:paddingTop="3dp"
-                android:paddingEnd="9dp"
-                android:paddingBottom="3dp"
-                android:text="LOCAL"
-                android:textColor="#67E8F9"
-                android:textSize="11sp"
-                android:textStyle="bold" />
-        </LinearLayout>
 
         <FrameLayout
             android:layout_width="match_parent"
@@ -83,13 +34,31 @@
             <me.zhanghai.android.files.ui.CrossfadeSubtitleToolbar
                 android:id="@+id/toolbar"
                 android:layout_width="match_parent"
-                android:layout_height="?actionBarSize"
-                android:paddingStart="@dimen/file_list_toolbar_padding_start"
+                android:layout_height="52dp"
+                android:paddingStart="4dp"
                 android:paddingEnd="@dimen/file_list_toolbar_padding_end_with_overflow"
+                app:logo="@drawable/nobi_toolbar_logo"
+                app:logoDescription="@string/app_name"
                 app:navigationIcon="@drawable/menu_icon_control_normal_24dp"
                 app:navigationContentDescription="@string/open_navigation_drawer"
                 app:popupTheme="?actionBarPopupTheme"
-                app:subtitleTextAppearance="@style/TextAppearance.AppCompat.Widget.ActionBar.Subtitle.Small" />
+                app:subtitleTextAppearance="@style/TextAppearance.AppCompat.Widget.ActionBar.Subtitle.Small">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="start|center_vertical"
+                    android:layout_marginStart="8dp"
+                    android:background="@drawable/nobi_pill"
+                    android:paddingStart="8dp"
+                    android:paddingTop="2dp"
+                    android:paddingEnd="8dp"
+                    android:paddingBottom="2dp"
+                    android:text="LOCAL"
+                    android:textColor="#67E8F9"
+                    android:textSize="10sp"
+                    android:textStyle="bold" />
+            </me.zhanghai.android.files.ui.CrossfadeSubtitleToolbar>
 
             <me.zhanghai.android.files.ui.OverlayToolbar
                 android:id="@+id/overlayToolbar"
@@ -109,6 +78,6 @@
             android:layout_height="wrap_content"
             android:paddingStart="6dp"
             android:paddingEnd="6dp"
-            android:paddingBottom="8dp" />
+            android:paddingBottom="6dp" />
     </me.zhanghai.android.files.ui.CoordinatorAppBarLayout>
 </merge>

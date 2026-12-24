@@ -4,16 +4,16 @@
     <item><shape android:shape="rectangle"><solid android:color="#06121F" /></shape></item>
     <item android:gravity="top" android:height="260dp">
         <vector android:width="360dp" android:height="260dp" android:viewportWidth="360" android:viewportHeight="260">
-            <path android:fillColor="#2E0EA5C7" android:pathData="M0,0 L360,0 L360,60 C280,120 200,40 120,90 C60,125 25,100 0,80 Z" />
-            <path android:fillColor="#1F22D3EE" android:pathData="M0,0 L360,0 L360,110 C270,175 180,85 100,140 C55,170 20,150 0,130 Z" />
+            <path android:fillColor="#1F0EA5C7" android:pathData="M0,0 L360,0 L360,60 C280,120 200,40 120,90 C60,125 25,100 0,80 Z" />
+            <path android:fillColor="#1422D3EE" android:pathData="M0,0 L360,0 L360,110 C270,175 180,85 100,140 C55,170 20,150 0,130 Z" />
         </vector>
     </item>
     <item android:gravity="bottom" android:height="420dp">
         <vector android:width="360dp" android:height="420dp" android:viewportWidth="360" android:viewportHeight="420">
-            <path android:fillColor="#4D0891B2" android:pathData="M0,190 C90,110 150,270 230,205 C300,155 335,225 360,190 L360,420 L0,420 Z" />
-            <path android:fillColor="#3822D3EE" android:pathData="M0,255 C85,190 155,330 235,275 C305,230 338,285 360,260 L360,420 L0,420 Z" />
-            <path android:fillColor="#262DD4BF" android:pathData="M0,320 C95,270 165,385 245,335 C308,298 340,340 360,325 L360,420 L0,420 Z" />
-            <path android:fillColor="#1A38BDF8" android:pathData="M0,370 C100,330 175,420 255,385 C312,360 342,390 360,378 L360,420 L0,420 Z" />
+            <path android:fillColor="#260891B2" android:pathData="M0,190 C90,110 150,270 230,205 C300,155 335,225 360,190 L360,420 L0,420 Z" />
+            <path android:fillColor="#1C22D3EE" android:pathData="M0,255 C85,190 155,330 235,275 C305,230 338,285 360,260 L360,420 L0,420 Z" />
+            <path android:fillColor="#142DD4BF" android:pathData="M0,320 C95,270 165,385 245,335 C308,298 340,340 360,325 L360,420 L0,420 Z" />
+            <path android:fillColor="#0F38BDF8" android:pathData="M0,370 C100,330 175,420 255,385 C312,360 342,390 360,378 L360,420 L0,420 Z" />
         </vector>
     </item>
 </layer-list>

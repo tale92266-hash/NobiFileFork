@@ -1,25 +1,25 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Glass file row/card: translucent dark fill, cyan border; checked = cyan glass -->
+<!-- Glass file row/card V17: clearly visible lighter glass fill, cyan border; checked = cyan glass -->
 <selector xmlns:android="http://schemas.android.com/apk/res/android">
     <item android:state_checked="true">
         <shape android:shape="rectangle">
-            <solid android:color="#8C0E4A5E" />
+            <solid android:color="#E60E5A73" />
             <corners android:radius="16dp" />
-            <stroke android:width="2dp" android:color="#B322D3EE" />
+            <stroke android:width="2dp" android:color="#E622D3EE" />
         </shape>
     </item>
     <item android:state_pressed="true">
         <shape android:shape="rectangle">
-            <solid android:color="#B8143A52" />
+            <solid android:color="#E61B4566" />
             <corners android:radius="16dp" />
-            <stroke android:width="1.5dp" android:color="#8022D3EE" />
+            <stroke android:width="1.5dp" android:color="#B322D3EE" />
         </shape>
     </item>
     <item>
         <shape android:shape="rectangle">
-            <solid android:color="#9E0B1E30" />
+            <solid android:color="#D914344D" />
             <corners android:radius="16dp" />
-            <stroke android:width="1.5dp" android:color="#6622D3EE" />
+            <stroke android:width="1.5dp" android:color="#8C22D3EE" />
         </shape>
     </item>
 </selector>
